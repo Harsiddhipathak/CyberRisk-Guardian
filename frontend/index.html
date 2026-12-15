@@ -3,34 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CyberRisk Guardian — AI Multi-Modal Threat Defense</title>
+  <title>CyberRisk Guardian — Enterprise Threat Intelligence</title>
   <style>
     :root {
-      --bg-dark: #060b19;
-      --bg-card: #0f172a;
-      --bg-card-hover: #16213e;
+      --bg: #050914;
+      --surface: #0c1324;
+      --surface-2: #131c33;
       --border: #1e293b;
       --cyan: #06b6d4;
-      --cyan-glow: rgba(6, 182, 212, 0.25);
       --blue: #3b82f6;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --indigo: #6366f1;
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --danger: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.12);
       --safe: #10b981;
-      --safe-bg: rgba(16, 185, 129, 0.12);
+      --warn: #f59e0b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top right, #0f2042 0%, var(--bg-dark) 55%);
-      color: var(--text-main);
+      font-family: 'Segoe UI', Inter, system-ui, sans-serif;
+      background: radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.12), transparent 40%),
+                  radial-gradient(circle at 15% 80%, rgba(99, 102, 241, 0.10), transparent 45%),
+                  var(--bg);
+      color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
-
     .hidden { display: none !important; }
 
     /* Navbar */
@@ -39,531 +39,523 @@
       justify-content: space-between;
       align-items: center;
       padding: 1rem 2.5rem;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(12px);
+      background: rgba(12, 19, 36, 0.85);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 40;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      font-size: 1.3rem;
+      gap: 0.7rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      background: linear-gradient(90deg, #38bdf8, #22d3ee);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
-    .nav-user {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-    .btn-ghost {
-      background: #1e293b;
-      color: var(--text-main);
-      border: 1px solid #334155;
-      padding: 0.45rem 1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-    .btn-ghost:hover { background: #334155; }
-
-    /* Container */
-    .container {
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 3rem 1.5rem;
-      flex: 1;
-    }
-
-    /* VIEW 1: LANDING & LOGIN */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 3.5rem;
-      align-items: center;
-      margin-top: 1.5rem;
-    }
-    @media (max-width: 850px) { .hero-grid { grid-template-columns: 1fr; } }
-
-    .pill {
-      display: inline-block;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--cyan);
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      margin-bottom: 1.2rem;
-    }
-    .hero-title {
-      font-size: 2.9rem;
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 1.2rem;
-    }
-    .hero-title span {
+    .brand-text {
       background: linear-gradient(90deg, #38bdf8, #818cf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero-sub {
-      color: var(--text-muted);
-      font-size: 1.08rem;
-      line-height: 1.65;
-      margin-bottom: 2rem;
+    .status-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--safe);
+      box-shadow: 0 0 10px var(--safe);
+      display: inline-block;
     }
-    .feature-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .f-badge {
-      background: rgba(30, 41, 59, 0.7);
-      border: 1px solid var(--border);
-      padding: 0.5rem 0.9rem;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-    }
-
-    /* Login Card */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2.25rem;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-    }
-    .card h2 { font-size: 1.55rem; margin-bottom: 0.35rem; }
-    .card p.sub { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.6rem; }
-
-    .form-group { margin-bottom: 1.15rem; }
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 0.45rem;
-    }
-    input[type="text"], input[type="password"], textarea, input[type="file"] {
-      width: 100%;
-      background: #060b19;
+    .nav-right { display: flex; align-items: center; gap: 1rem; font-size: 0.88rem; color: var(--muted); }
+    .btn-outline {
+      background: var(--surface-2);
+      color: var(--text);
       border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 0.85rem 1rem;
-      color: var(--text-main);
-      font-size: 0.95rem;
-      transition: 0.2s;
-    }
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px var(--cyan-glow);
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(135deg, #06b6d4, #3b82f6);
-      color: #04101e;
-      font-weight: 800;
-      font-size: 1rem;
-      border: none;
-      border-radius: 12px;
-      padding: 0.9rem 1.4rem;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.2s;
-    }
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 25px var(--cyan-glow);
-    }
-
-    /* VIEW 2: 3-OPTION THREAT HUB */
-    .hub-header { text-align: center; margin-bottom: 2.8rem; }
-    .hub-header h2 { font-size: 2.2rem; font-weight: 800; }
-    .hub-header p { color: var(--text-muted); margin-top: 0.5rem; font-size: 1.05rem; }
-
-    .module-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.75rem;
-    }
-    @media (max-width: 850px) { .module-grid { grid-template-columns: 1fr; } }
-
-    .module-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2rem;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .module-card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--cyan);
-      transform: translateY(-5px);
-      box-shadow: 0 15px 35px rgba(6, 182, 212, 0.15);
-    }
-    .module-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      background: rgba(6, 182, 212, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.7rem;
-      margin-bottom: 1.25rem;
-    }
-    .module-card h3 { font-size: 1.3rem; margin-bottom: 0.6rem; }
-    .module-card p { color: var(--text-muted); font-size: 0.93rem; line-height: 1.55; margin-bottom: 1.5rem; }
-    .module-cta { color: var(--cyan); font-weight: 700; font-size: 0.92rem; }
-
-    /* VIEW 3: SCANNER & FINAL RISK REPORT */
-    .scanner-wrap { max-width: 760px; margin: 0 auto; }
-    .back-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 1.25rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .back-btn:hover { color: var(--text-main); }
-
-    .sample-row {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-    }
-    .sample-chip {
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #cbd5e1;
-      font-size: 0.8rem;
-      padding: 0.35rem 0.75rem;
+      padding: 0.45rem 0.95rem;
       border-radius: 8px;
       cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
     }
-    .sample-chip:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .container { max-width: 1140px; width: 100%; margin: 0 auto; padding: 2.5rem 1.5rem; flex: 1; }
+
+    /* PAGE 1: LOGIN & ARCHITECTURE LANDING */
+    .landing-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3.5rem;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 880px) { .landing-grid { grid-template-columns: 1fr; } }
+
+    .tag-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 0.9rem; border-radius: 999px;
+      background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3);
+      color: var(--cyan); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.8px;
+      margin-bottom: 1.25rem;
+    }
+    .hero-h1 { font-size: 2.85rem; font-weight: 800; line-height: 1.15; margin-bottom: 1.1rem; }
+    .hero-h1 span {
+      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-p { color: var(--muted); font-size: 1.05rem; line-height: 1.65; margin-bottom: 1.8rem; }
+
+    .arch-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem;
+    }
+    .arch-item {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 0.9rem; border-radius: 12px;
+    }
+    .arch-item strong { display: block; font-size: 0.88rem; color: #e2e8f0; margin-bottom: 0.25rem; }
+    .arch-item span { font-size: 0.78rem; color: var(--muted); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.2rem;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+    }
+    .card h2 { font-size: 1.5rem; margin-bottom: 0.35rem; }
+    .card .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+    .field { margin-bottom: 1.1rem; }
+    .field label { display: block; font-size: 0.83rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.4rem; }
+    input[type="text"], input[type="password"], textarea {
+      width: 100%; background: var(--bg); border: 1px solid #334155;
+      border-radius: 12px; padding: 0.85rem 1rem; color: var(--text); font-size: 0.95rem;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2); }
+
+    .btn-primary {
+      width: 100%; background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      color: #030a16; font-weight: 800; font-size: 0.98rem; border: none;
+      border-radius: 12px; padding: 0.92rem 1.4rem; cursor: pointer; transition: 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3); }
+
+    /* PAGE 2: SOC HUB & TELEMETRY */
+    .telemetry-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 2.2rem;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.25rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; }
+    .stat-val { font-size: 1.8rem; font-weight: 800; margin-top: 0.2rem; }
+
+    .module-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
+    @media (max-width: 880px) { .module-grid, .telemetry-bar { grid-template-columns: 1fr; } }
+
+    .mod-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 1.9rem; cursor: pointer; transition: all 0.22s ease;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mod-card:hover {
+      background: var(--surface-2); border-color: var(--cyan);
+      transform: translateY(-4px); box-shadow: 0 15px 35px rgba(6, 182, 212, 0.15);
+    }
+    .mod-icon {
+      width: 50px; height: 50px; border-radius: 13px;
+      background: rgba(6, 182, 212, 0.12); display: flex; align-items: center; justify-content: center;
+      font-size: 1.55rem; margin-bottom: 1.1rem;
+    }
+    .mod-card h3 { font-size: 1.22rem; margin-bottom: 0.55rem; }
+    .mod-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.55; margin-bottom: 1.4rem; }
+    .mod-link { color: var(--cyan); font-weight: 700; font-size: 0.9rem; }
+
+    /* Recent Scan Audit Table */
+    .audit-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.5rem; }
+    .audit-panel h3 { font-size: 1.05rem; margin-bottom: 1rem; color: #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th { text-align: left; color: var(--muted); padding: 0.65rem; border-bottom: 1px solid var(--border); }
+    td { padding: 0.7rem 0.65rem; border-bottom: 1px solid rgba(30, 41, 59, 0.5); }
+    .badge { padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 700; font-size: 0.75rem; }
+    .badge-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+    .badge-safe { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+
+    /* PAGE 3: SCANNER & VISUAL REPORT */
+    .scanner-box { max-width: 780px; margin: 0 auto; }
+    .back-link {
+      background: none; border: none; color: var(--muted); font-weight: 600;
+      cursor: pointer; margin-bottom: 1.1rem; font-size: 0.92rem;
+    }
+    .back-link:hover { color: var(--text); }
+
+    .chips { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .chip {
+      background: var(--surface-2); border: 1px solid #334155; color: #cbd5e1;
+      padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.8rem; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .dropzone {
+      border: 2px dashed #334155; border-radius: 14px; padding: 1.6rem;
+      text-align: center; background: var(--bg); margin-bottom: 1rem; cursor: pointer;
+    }
+    .dropzone:hover { border-color: var(--cyan); }
+    #img-preview { max-height: 180px; border-radius: 10px; margin-top: 0.8rem; display: none; margin-inline: auto; }
 
     /* Report Card */
-    .report-box {
-      margin-top: 2rem;
-      background: var(--bg-card);
-      border-radius: 20px;
-      padding: 2rem;
-      border: 2px solid var(--border);
-      animation: fadeIn 0.3s ease;
+    .report-card {
+      margin-top: 1.8rem; background: var(--surface); border-radius: 20px;
+      padding: 2rem; border: 2px solid var(--border); animation: slideUp 0.3s ease;
     }
-    .report-box.danger { border-color: var(--danger); box-shadow: 0 12px 35px rgba(239, 68, 68, 0.15); }
-    .report-box.safe { border-color: var(--safe); box-shadow: 0 12px 35px rgba(16, 185, 129, 0.15); }
+    .report-card.danger { border-color: var(--danger); }
+    .report-card.safe { border-color: var(--safe); }
 
-    .report-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 1.25rem;
+    .rep-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); margin-bottom: 1.2rem;
     }
-    .verdict-tag { font-size: 1.45rem; font-weight: 800; margin-top: 0.25rem; }
-    .score-big { font-size: 2.5rem; font-weight: 900; line-height: 1; }
-    .text-danger { color: var(--danger); }
-    .text-safe { color: var(--safe); }
+    .rep-title { font-size: 1.45rem; font-weight: 800; margin-top: 0.25rem; }
+    .rep-score { font-size: 2.6rem; font-weight: 900; }
 
-    .meter-track {
-      width: 100%;
-      height: 12px;
-      background: #060b19;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 1rem 0 1.25rem 0;
+    .bar-bg { width: 100%; height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-bottom: 1.25rem; }
+    .bar-fill { height: 100%; transition: width 0.5s ease; }
+
+    .verdict-banner { padding: 1rem 1.2rem; border-radius: 12px; font-weight: 600; margin-bottom: 1.3rem; }
+    .vb-danger { background: rgba(239, 68, 68, 0.12); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .vb-safe { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+    .metrics-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.85rem; margin-bottom: 1.3rem;
     }
-    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
-
-    .advice-banner {
-      padding: 1rem 1.2rem;
-      border-radius: 12px;
-      font-weight: 600;
-      margin-bottom: 1.25rem;
-      line-height: 1.5;
+    .metric-tile {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.85rem 1rem;
     }
-    .advice-danger { background: var(--danger-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
-    .advice-safe { background: var(--safe-bg); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .metric-tile span { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+    .metric-tile strong { font-size: 1.05rem; color: #e2e8f0; margin-top: 0.25rem; display: block; }
 
-    pre.json-out {
-      background: #060b19;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
-      font-size: 0.85rem;
-      color: #93c5fd;
-      overflow-x: auto;
-    }
-
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body>
 
-  <!-- TOP NAVIGATION -->
   <nav>
-    <div class="brand">🛡️ CyberRisk Guardian</div>
-    <div id="nav-user" class="nav-user hidden">
-      <span id="user-display"></span>
-      <button class="btn-ghost" onclick="logout()">Logout</button>
+    <div class="brand">
+      <span>🛡️</span>
+      <span class="brand-text">CyberRisk Guardian</span>
+      <span class="status-dot" title="FastAPI Inference Engine Online"></span>
+    </div>
+    <div id="nav-user" class="nav-right hidden">
+      <span id="analyst-name"></span>
+      <button class="btn-outline" onclick="logout()">Sign Out</button>
     </div>
   </nav>
 
   <main class="container">
 
     <!-- PAGE 1: LANDING & ANALYST LOGIN -->
-    <section id="page-login" class="hero-grid">
+    <section id="view-login" class="landing-grid">
       <div>
-        <span class="pill">AI-POWERED MULTI-MODAL CYBER DEFENSE</span>
-        <h1 class="hero-title">Verify <span>Links, Emails &amp; Deepfakes</span> Before You Open Them.</h1>
-        <p class="hero-sub">
-          An intelligent threat-scoring platform powered by BERT NLP phishing detection, Shannon entropy URL forensics, and OpenCV spectral deepfake analysis.
+        <div class="tag-pill">● MULTI-MODAL THREAT INTELLIGENCE ENGINE</div>
+        <h1 class="hero-h1">Detect <span>Phishing, Malicious URLs &amp; Deepfakes</span> in Real Time.</h1>
+        <p class="hero-p">
+          Evaluate security risk scores before opening unknown links, emails, or media files—powered by BERT NLP heuristics, Shannon entropy forensics, and OpenCV 2D-FFT spectral analysis.
         </p>
-        <div class="feature-badges">
-          <span class="f-badge">🔗 Real-Time URL Entropy Scoring</span>
-          <span class="f-badge">📧 BERT Phishing Detection</span>
-          <span class="f-badge">🖼️ OpenCV Deepfake Forensics</span>
+        <div class="arch-strip">
+          <div class="arch-item"><strong>URL Entropy Engine</strong><span>Lexical &amp; IP host scoring</span></div>
+          <div class="arch-item"><strong>NLP Phishing Model</strong><span>Credential-harvesting scan</span></div>
+          <div class="arch-item"><strong>OpenCV Forensics</strong><span>Laplacian &amp; FFT spectrum</span></div>
         </div>
       </div>
 
       <div class="card">
-        <h2>Analyst Sign In</h2>
-        <p class="sub">Sign in to access the threat inspection hub</p>
-        <form onsubmit="handleLogin(event)">
-          <div class="form-group">
+        <h2>Security Analyst Login</h2>
+        <p class="sub">Sign in to launch the threat inspection workspace</p>
+        <form onsubmit="login(event)">
+          <div class="field">
             <label>Analyst Email</label>
-            <input id="login-email" type="text" required value="harsiddhi@cyberrisk.ai" />
+            <input id="email-in" type="text" required value="harsiddhi@cyberrisk.ai" />
           </div>
-          <div class="form-group">
-            <label>Password</label>
-            <input id="login-pass" type="password" required value="********" />
+          <div class="field">
+            <label>Access Key / Password</label>
+            <input id="pass-in" type="password" required value="••••••••••••" />
           </div>
-          <button type="submit" class="btn-primary">Launch Security Workspace →</button>
+          <button type="submit" class="btn-primary">Enter Security Operations Hub →</button>
         </form>
       </div>
     </section>
 
-    <!-- PAGE 2: 3-OPTION THREAT HUB -->
-    <section id="page-hub" class="hidden">
-      <div class="hub-header">
-        <h2>Choose Inspection Module</h2>
-        <p>Select the asset type you want to scan for security risk before opening</p>
+    <!-- PAGE 2: 3-OPTION HUB + LIVE TELEMETRY -->
+    <section id="view-hub" class="hidden">
+      <div class="telemetry-bar">
+        <div class="stat-card">
+          <div><div class="stat-label">Total Audits Logged</div><div id="stat-total" class="stat-val">0</div></div>
+          <span style="font-size: 1.7rem;">📊</span>
+        </div>
+        <div class="stat-card">
+          <div><div class="stat-label">High-Risk Threats Flagged</div><div id="stat-blocked" class="stat-val" style="color: var(--danger);">0</div></div>
+          <span style="font-size: 1.7rem;">🚨</span>
+        </div>
+        <div class="stat-card">
+          <div><div class="stat-label">Active AI Engines</div><div class="stat-val" style="color: var(--safe);">3 / 3</div></div>
+          <span style="font-size: 1.7rem;">⚡</span>
+        </div>
       </div>
 
       <div class="module-grid">
-        <div class="module-card" onclick="openModule('url')">
+        <div class="mod-card" onclick="openModule('url')">
           <div>
-            <div class="module-icon">🔗</div>
+            <div class="mod-icon">🔗</div>
             <h3>Malicious Link Scanner</h3>
-            <p>Detect credential-harvesting URLs, IP-masked hosts, suspicious tokens, and high Shannon entropy links.</p>
+            <p>Inspect suspicious URLs for Shannon entropy spikes, raw IP hosts, and phishing keywords before clicking.</p>
           </div>
-          <span class="module-cta">Inspect Suspicious Link →</span>
+          <span class="mod-link">Launch URL Scanner →</span>
         </div>
 
-        <div class="module-card" onclick="openModule('email')">
+        <div class="mod-card" onclick="openModule('email')">
           <div>
-            <div class="module-icon">📧</div>
+            <div class="mod-icon">📧</div>
             <h3>Phishing Email Detector</h3>
-            <p>Analyze email messages using NLP pattern &amp; urgency classification to flag social-engineering attacks.</p>
+            <p>Analyze email messages for social-engineering urgency triggers and credential-harvesting intent.</p>
           </div>
-          <span class="module-cta">Analyze Email Content →</span>
+          <span class="mod-link">Launch Email Analyzer →</span>
         </div>
 
-        <div class="module-card" onclick="openModule('image')">
+        <div class="mod-card" onclick="openModule('image')">
           <div>
-            <div class="module-icon">🖼️</div>
+            <div class="mod-icon">🖼️</div>
             <h3>Deepfake Image Analyzer</h3>
-            <p>Inspect facial/media sharpness variance and 2D-FFT spectral energy to detect AI-manipulated images.</p>
+            <p>Upload an image to compute Laplacian sharpness variance and 2D-FFT spectral synthesis risk.</p>
           </div>
-          <span class="module-cta">Verify Image Authenticity →</span>
+          <span class="mod-link">Launch Image Forensics →</span>
         </div>
+      </div>
+
+      <div class="audit-panel">
+        <h3>Recent Security Audit Log (SQLite Persistent History)</h3>
+        <table>
+          <thead>
+            <tr><th>Timestamp</th><th>Module</th><th>Target Scanned</th><th>Risk Score</th><th>Verdict</th></tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="5" style="color: var(--muted);">No scans recorded yet. Select a module above to run your first audit.</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- PAGE 3: SELECTED SCANNER & FINAL RISK REPORT -->
-    <section id="page-scanner" class="scanner-wrap hidden">
-      <button class="back-btn" onclick="goHub()">← Back to All Modules</button>
+    <!-- PAGE 3: SCANNER & EXECUTIVE RISK REPORT -->
+    <section id="view-scanner" class="scanner-box hidden">
+      <button class="back-link" onclick="returnHub()">← Back to Security Hub</button>
 
-      <!-- URL Panel -->
-      <div id="mod-url" class="card hidden">
+      <!-- URL Module -->
+      <div id="panel-url" class="card hidden">
         <h2>🔗 Malicious Link Scanner</h2>
-        <p class="sub">Paste any URL to evaluate its risk score before clicking</p>
-        <div class="sample-row">
-          <button type="button" class="sample-chip" onclick="fillUrl('http://secure-login-verify-account.com')">Test Phishing URL</button>
-          <button type="button" class="sample-chip" onclick="fillUrl('https://careers.cern')">Test Safe URL</button>
+        <p class="sub">Enter a URL to inspect lexical structure, host safety, and phishing risk</p>
+        <div class="chips">
+          <button type="button" class="chip" onclick="document.getElementById('url-input').value='http://secure-login-verify-account.com'">Load Phishing Sample</button>
+          <button type="button" class="chip" onclick="document.getElementById('url-input').value='https://cern.ch'">Load Safe Sample</button>
         </div>
-        <div class="form-group">
-          <input id="input-url" type="text" placeholder="https://example.com..." />
-        </div>
-        <button class="btn-primary" onclick="scanUrl()">Generate Link Risk Report</button>
+        <div class="field"><input id="url-input" type="text" placeholder="https://..." /></div>
+        <button id="btn-url" class="btn-primary" onclick="runUrlScan()">Run Link Threat Analysis</button>
       </div>
 
-      <!-- Email Panel -->
-      <div id="mod-email" class="card hidden">
+      <!-- Email Module -->
+      <div id="panel-email" class="card hidden">
         <h2>📧 Phishing Email Detector</h2>
-        <p class="sub">Paste the email body below to detect social-engineering and phishing indicators</p>
-        <div class="sample-row">
-          <button type="button" class="sample-chip" onclick="fillEmail('Urgent security alert: unauthorized login attempt detected. Click here immediately to verify your account within 24 hours.')">Test Phishing Email</button>
-          <button type="button" class="sample-chip" onclick="fillEmail('Hi Harsiddhi, attached are the lecture notes from today’s Machine Learning class. See you tomorrow!')">Test Safe Email</button>
+        <p class="sub">Paste suspicious email content to scan for social-engineering triggers</p>
+        <div class="chips">
+          <button type="button" class="chip" onclick="document.getElementById('email-input').value='Urgent security alert: unauthorized login attempt detected. Click here immediately to verify your account within 24 hours.'">Load Phishing Email</button>
+          <button type="button" class="chip" onclick="document.getElementById('email-input').value='Dear Harsiddhi, your CERN Summer Student reference letter PDF has been signed and attached.'">Load Safe Email</button>
         </div>
-        <div class="form-group">
-          <textarea id="input-email" rows="5" placeholder="Paste suspicious email text here..."></textarea>
-        </div>
-        <button class="btn-primary" onclick="scanEmail()">Generate Email Risk Report</button>
+        <div class="field"><textarea id="email-input" rows="5" placeholder="Paste email text here..."></textarea></div>
+        <button id="btn-email" class="btn-primary" onclick="runEmailScan()">Run Phishing NLP Analysis</button>
       </div>
 
-      <!-- Image Panel -->
-      <div id="mod-image" class="card hidden">
+      <!-- Image Module -->
+      <div id="panel-image" class="card hidden">
         <h2>🖼️ Deepfake Image Analyzer</h2>
-        <p class="sub">Upload any JPG or PNG image to run OpenCV Laplacian &amp; spectral frequency forensics</p>
-        <div class="form-group">
-          <input id="input-image" type="file" accept="image/*" />
+        <p class="sub">Upload an image (JPG/PNG) for OpenCV spatial-frequency and sharpness verification</p>
+        <div class="dropzone" onclick="document.getElementById('img-input').click()">
+          <p style="color: var(--cyan); font-weight: 700;">Click to select an image file (JPG / PNG)</p>
+          <p id="img-filename" style="font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem;">No file chosen</p>
+          <img id="img-preview" alt="Preview" />
         </div>
-        <button class="btn-primary" onclick="scanImage()">Generate Image Risk Report</button>
+        <input id="img-input" type="file" accept="image/*" class="hidden" onchange="previewImage(event)" />
+        <button id="btn-img" class="btn-primary" onclick="runImageScan()">Run Deepfake Forensics</button>
       </div>
 
-      <!-- FINAL THREAT REPORT -->
-      <div id="report-box" class="report-box hidden">
-        <div class="report-top">
+      <!-- FINAL REPORT CARD -->
+      <div id="report-card" class="report-card hidden">
+        <div class="rep-header">
           <div>
-            <span style="font-size: 0.78rem; color: var(--text-muted); letter-spacing: 1px;">FINAL SECURITY ASSESSMENT</span>
-            <div id="rep-verdict" class="verdict-tag"></div>
+            <span style="font-size: 0.76rem; color: var(--muted); letter-spacing: 1px;">EXECUTIVE THREAT REPORT</span>
+            <div id="rep-verdict" class="rep-title"></div>
           </div>
           <div style="text-align: right;">
-            <span style="font-size: 0.78rem; color: var(--text-muted); display: block;">RISK SCORE</span>
-            <span id="rep-score" class="score-big"></span>
+            <span style="font-size: 0.76rem; color: var(--muted); display: block;">RISK SCORE</span>
+            <span id="rep-score" class="rep-score"></span>
           </div>
         </div>
 
-        <div class="meter-track">
-          <div id="rep-meter" class="meter-fill"></div>
-        </div>
+        <div class="bar-bg"><div id="rep-bar" class="bar-fill"></div></div>
+        <div id="rep-banner" class="verdict-banner"></div>
+        <div id="rep-metrics" class="metrics-grid"></div>
 
-        <div id="rep-advice" class="advice-banner"></div>
-        <pre id="rep-json" class="json-out"></pre>
+        <button class="btn-outline" onclick="downloadReport()">⬇ Download Audit Certificate (.TXT)</button>
       </div>
     </section>
 
   </main>
 
   <script>
-    function handleLogin(e) {
+    let latestReportText = "";
+
+    async function loadTelemetry() {
+      try {
+        const res = await fetch("/api/history");
+        const data = await res.json();
+        document.getElementById("stat-total").innerText = data.total_scans;
+        document.getElementById("stat-blocked").innerText = data.threats_flagged;
+        const tbody = document.getElementById("history-body");
+        if (data.recent.length > 0) {
+          tbody.innerHTML = data.recent.map(r => {
+            const pct = Math.round(r.risk_score * 100);
+            const bad = pct >= 50;
+            return `<tr>
+              <td style="color:var(--muted)">${r.timestamp}</td>
+              <td><strong>${r.module}</strong></td>
+              <td style="color:#cbd5e1">${r.target_preview}</td>
+              <td><strong>${pct}%</strong></td>
+              <td><span class="badge ${bad ? 'badge-danger' : 'badge-safe'}">${r.verdict}</span></td>
+            </tr>`;
+          }).join("");
+        }
+      } catch (err) {}
+    }
+
+    function login(e) {
       e.preventDefault();
-      document.getElementById("user-display").innerText = document.getElementById("login-email").value;
+      document.getElementById("analyst-name").innerText = document.getElementById("email-in").value;
       document.getElementById("nav-user").classList.remove("hidden");
-      document.getElementById("page-login").classList.add("hidden");
-      document.getElementById("page-hub").classList.remove("hidden");
+      document.getElementById("view-login").classList.add("hidden");
+      document.getElementById("view-hub").classList.remove("hidden");
+      loadTelemetry();
     }
 
     function logout() {
       document.getElementById("nav-user").classList.add("hidden");
-      document.getElementById("page-hub").classList.add("hidden");
-      document.getElementById("page-scanner").classList.add("hidden");
-      document.getElementById("page-login").classList.remove("hidden");
+      document.getElementById("view-hub").classList.add("hidden");
+      document.getElementById("view-scanner").classList.add("hidden");
+      document.getElementById("view-login").classList.remove("hidden");
     }
 
     function openModule(mod) {
-      document.getElementById("page-hub").classList.add("hidden");
-      document.getElementById("page-scanner").classList.remove("hidden");
-      document.getElementById("report-box").classList.add("hidden");
-      ["url", "email", "image"].forEach(m => document.getElementById(`mod-${m}`).classList.add("hidden"));
-      document.getElementById(`mod-${mod}`).classList.remove("hidden");
+      document.getElementById("view-hub").classList.add("hidden");
+      document.getElementById("view-scanner").classList.remove("hidden");
+      document.getElementById("report-card").classList.add("hidden");
+      ["url", "email", "image"].forEach(m => document.getElementById(`panel-${m}`).classList.add("hidden"));
+      document.getElementById(`panel-${mod}`).classList.remove("hidden");
     }
 
-    function goHub() {
-      document.getElementById("page-scanner").classList.add("hidden");
-      document.getElementById("page-hub").classList.remove("hidden");
+    function returnHub() {
+      document.getElementById("view-scanner").classList.add("hidden");
+      document.getElementById("view-hub").classList.remove("hidden");
+      loadTelemetry();
     }
 
-    function fillUrl(val) { document.getElementById("input-url").value = val; }
-    function fillEmail(val) { document.getElementById("input-email").value = val; }
-
-    function renderReport(scoreFloat, verdict, label, raw) {
-      const pct = Math.round(scoreFloat * 100);
-      const isDanger = pct >= 50;
-      const box = document.getElementById("report-box");
-      box.className = `report-box ${isDanger ? "danger" : "safe"}`;
-
-      const vEl = document.getElementById("rep-verdict");
-      vEl.innerText = isDanger ? `⚠️ HIGH THREAT (${verdict})` : `✅ VERIFIED SAFE (${verdict})`;
-      vEl.className = `verdict-tag ${isDanger ? "text-danger" : "text-safe"}`;
-
-      const sEl = document.getElementById("rep-score");
-      sEl.innerText = `${pct}%`;
-      sEl.className = `score-big ${isDanger ? "text-danger" : "text-safe"}`;
-
-      const meter = document.getElementById("rep-meter");
-      meter.style.width = `${Math.max(pct, 6)}%`;
-      meter.style.background = isDanger ? "var(--danger)" : "var(--safe)";
-
-      const adv = document.getElementById("rep-advice");
-      adv.className = `advice-banner ${isDanger ? "advice-danger" : "advice-safe"}`;
-      adv.innerText = isDanger
-        ? `DO NOT OPEN THIS ${label.toUpperCase()}: High risk score (${pct}%) indicates potential phishing, malicious redirection, or synthetic manipulation.`
-        : `SAFE TO PROCEED: Low risk score (${pct}%). No high-severity threat patterns detected in this ${label}.`;
-
-      document.getElementById("rep-json").innerText = JSON.stringify(raw, null, 2);
+    function previewImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById("img-filename").innerText = file.name;
+      const img = document.getElementById("img-preview");
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
     }
 
-    async function scanUrl() {
-      const url = document.getElementById("input-url").value.trim();
+    function renderReport(score, verdict, assetType, tiles) {
+      const pct = Math.round(score * 100);
+      const danger = pct >= 50;
+      const card = document.getElementById("report-card");
+      card.className = `report-card ${danger ? "danger" : "safe"}`;
+
+      const v = document.getElementById("rep-verdict");
+      v.innerText = danger ? `⚠️ HIGH RISK DETECTED (${verdict})` : `✅ VERIFIED SAFE (${verdict})`;
+      v.style.color = danger ? "var(--danger)" : "var(--safe)";
+
+      const s = document.getElementById("rep-score");
+      s.innerText = `${pct}%`;
+      s.style.color = danger ? "var(--danger)" : "var(--safe)";
+
+      const bar = document.getElementById("rep-bar");
+      bar.style.width = `${Math.max(pct, 6)}%`;
+      bar.style.background = danger ? "var(--danger)" : "var(--safe)";
+
+      const banner = document.getElementById("rep-banner");
+      banner.className = `verdict-banner ${danger ? "vb-danger" : "vb-safe"}`;
+      banner.innerText = danger
+        ? `ACTION ADVISED: DO NOT OPEN THIS ${assetType.toUpperCase()}. Risk score of ${pct}% exceeds safety threshold.`
+        : `ACTION ADVISED: SAFE TO OPEN THIS ${assetType.toUpperCase()}. Risk score of ${pct}% is within safe limits.`;
+
+      document.getElementById("rep-metrics").innerHTML = tiles.map(t =>
+        `<div class="metric-tile"><span>${t.label}</span><strong>${t.value}</strong></div>`
+      ).join("");
+
+      latestReportText = `CYBERRISK GUARDIAN SECURITY AUDIT\nAsset Type: ${assetType}\nVerdict: ${verdict}\nRisk Score: ${pct}%\n\nMetrics:\n` +
+        tiles.map(t => `- ${t.label}: ${t.value}`).join("\n");
+    }
+
+    function downloadReport() {
+      const blob = new Blob([latestReportText], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "CyberRisk_Guardian_Report.txt";
+      a.click();
+    }
+
+    async function runUrlScan() {
+      const url = document.getElementById("url-input").value.trim();
       if (!url) return;
       const res = await fetch("/api/scan/url", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url })
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url })
       });
-      const data = await res.json();
-      renderReport(data.risk_score, data.verdict, "link", data);
+      const d = await res.json();
+      renderReport(d.risk_score, d.verdict, "Link", [
+        { label: "Shannon Entropy", value: d.features.shannon_entropy },
+        { label: "URL Length", value: `${d.features.length} chars` },
+        { label: "Suspicious Tokens", value: d.features.suspicious_keywords },
+        { label: "Raw IP Host", value: d.features.has_ip_host ? "Yes (High Risk)" : "No" }
+      ]);
     }
 
-    async function scanEmail() {
-      const text = document.getElementById("input-email").value.trim();
+    async function runEmailScan() {
+      const text = document.getElementById("email-input").value.trim();
       if (!text) return;
       const res = await fetch("/api/scan/email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text })
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text })
       });
-      const data = await res.json();
-      renderReport(data.phishing_probability, data.verdict, "email", data);
+      const d = await res.json();
+      renderReport(d.phishing_probability, d.verdict, "Email", [
+        { label: "Phishing Probability", value: `${Math.round(d.phishing_probability * 100)}%` },
+        { label: "Triggers Matched", value: d.matched_indicators.length },
+        { label: "Primary Indicator", value: d.matched_indicators[0] || "None Detected" }
+      ]);
     }
 
-    async function scanImage() {
-      const inp = document.getElementById("input-image");
+    async function runImageScan() {
+      const inp = document.getElementById("img-input");
       if (!inp.files.length) return;
       const fd = new FormData();
       fd.append("file", inp.files[0]);
       const res = await fetch("/api/scan/image", { method: "POST", body: fd });
-      const data = await res.json();
-      renderReport(data.synthetic_risk_score || 0, data.verdict || "ANALYZED", "image", data);
+      const d = await res.json();
+      renderReport(d.synthetic_risk_score || 0, d.verdict || "ANALYZED", "Image", [
+        { label: "Laplacian Sharpness", value: d.laplacian_variance },
+        { label: "2D-FFT Spectral Energy", value: d.spectral_energy },
+        { label: "Synthesis Verdict", value: d.verdict }
+      ]);
     }
   </script>
 </body>
