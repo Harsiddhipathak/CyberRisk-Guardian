@@ -3,201 +3,536 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CyberRisk Guardian — AI Multi-Modal Threat Detection</title>
-  <script src="https://tailwindcss.com"></script>
-</head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <title>CyberRisk Guardian — AI Multi-Modal Threat Defense</title>
+  <style>
+    :root {
+      --bg-dark: #060b19;
+      --bg-card: #0f172a;
+      --bg-card-hover: #16213e;
+      --border: #1e293b;
+      --cyan: #06b6d4;
+      --cyan-glow: rgba(6, 182, 212, 0.25);
+      --blue: #3b82f6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --safe: #10b981;
+      --safe-bg: rgba(16, 185, 129, 0.12);
+    }
 
-  <!-- Top Navbar -->
-  <nav class="border-b border-slate-800 bg-slate-900/80 backdrop-blur px-6 py-4 flex justify-between items-center">
-    <div class="flex items-center gap-2">
-      <span class="text-2xl">🛡️</span>
-      <span class="text-xl font-bold tracking-wide text-cyan-400">CyberRisk Guardian</span>
-    </div>
-    <div id="user-badge" class="hidden items-center gap-3 text-sm">
-      <span id="logged-user" class="text-slate-300"></span>
-      <button onclick="logout()" class="bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-slate-300">Logout</button>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #0f2042 0%, var(--bg-dark) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #38bdf8, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .btn-ghost {
+      background: #1e293b;
+      color: var(--text-main);
+      border: 1px solid #334155;
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn-ghost:hover { background: #334155; }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+      flex: 1;
+    }
+
+    /* VIEW 1: LANDING & LOGIN */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 850px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .pill {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      margin-bottom: 1.2rem;
+    }
+    .hero-title {
+      font-size: 2.9rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .hero-title span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+    .feature-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .f-badge {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    /* Login Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.25rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+    .card h2 { font-size: 1.55rem; margin-bottom: 0.35rem; }
+    .card p.sub { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.6rem; }
+
+    .form-group { margin-bottom: 1.15rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 0.45rem;
+    }
+    input[type="text"], input[type="password"], textarea, input[type="file"] {
+      width: 100%;
+      background: #060b19;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px var(--cyan-glow);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      color: #04101e;
+      font-weight: 800;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      padding: 0.9rem 1.4rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px var(--cyan-glow);
+    }
+
+    /* VIEW 2: 3-OPTION THREAT HUB */
+    .hub-header { text-align: center; margin-bottom: 2.8rem; }
+    .hub-header h2 { font-size: 2.2rem; font-weight: 800; }
+    .hub-header p { color: var(--text-muted); margin-top: 0.5rem; font-size: 1.05rem; }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+    @media (max-width: 850px) { .module-grid { grid-template-columns: 1fr; } }
+
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .module-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--cyan);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(6, 182, 212, 0.15);
+    }
+    .module-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(6, 182, 212, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 1.25rem;
+    }
+    .module-card h3 { font-size: 1.3rem; margin-bottom: 0.6rem; }
+    .module-card p { color: var(--text-muted); font-size: 0.93rem; line-height: 1.55; margin-bottom: 1.5rem; }
+    .module-cta { color: var(--cyan); font-weight: 700; font-size: 0.92rem; }
+
+    /* VIEW 3: SCANNER & FINAL RISK REPORT */
+    .scanner-wrap { max-width: 760px; margin: 0 auto; }
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .back-btn:hover { color: var(--text-main); }
+
+    .sample-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .sample-chip {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .sample-chip:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* Report Card */
+    .report-box {
+      margin-top: 2rem;
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 2px solid var(--border);
+      animation: fadeIn 0.3s ease;
+    }
+    .report-box.danger { border-color: var(--danger); box-shadow: 0 12px 35px rgba(239, 68, 68, 0.15); }
+    .report-box.safe { border-color: var(--safe); box-shadow: 0 12px 35px rgba(16, 185, 129, 0.15); }
+
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+    .verdict-tag { font-size: 1.45rem; font-weight: 800; margin-top: 0.25rem; }
+    .score-big { font-size: 2.5rem; font-weight: 900; line-height: 1; }
+    .text-danger { color: var(--danger); }
+    .text-safe { color: var(--safe); }
+
+    .meter-track {
+      width: 100%;
+      height: 12px;
+      background: #060b19;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 1rem 0 1.25rem 0;
+    }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+
+    .advice-banner {
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+    .advice-danger { background: var(--danger-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .advice-safe { background: var(--safe-bg); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+    pre.json-out {
+      background: #060b19;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: #93c5fd;
+      overflow-x: auto;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <nav>
+    <div class="brand">🛡️ CyberRisk Guardian</div>
+    <div id="nav-user" class="nav-user hidden">
+      <span id="user-display"></span>
+      <button class="btn-ghost" onclick="logout()">Logout</button>
     </div>
   </nav>
 
-  <!-- VIEW 1: LANDING & LOGIN PAGE -->
-  <section id="view-login" class="max-w-5xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12 items-center">
-    <div>
-      <span class="bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 text-xs font-semibold px-3 py-1 rounded-full">
-        AI-POWERED CYBER DEFENSE
-      </span>
-      <h1 class="text-4xl font-extrabold mt-4 leading-tight">
-        Inspect Links, Emails &amp; Deepfakes Before You Trust Them.
-      </h1>
-      <p class="text-slate-400 mt-4 text-lg">
-        Unified threat intelligence combining BERT phishing classification, lexical URL entropy scoring, and OpenCV spectral deepfake analysis.
-      </p>
-    </div>
+  <main class="container">
 
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
-      <h2 class="text-2xl font-bold mb-1">Analyst Sign In</h2>
-      <p class="text-slate-400 text-sm mb-6">Access the multi-modal threat detection workspace</p>
-      <form onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-sm text-slate-300 mb-1">Email or Analyst ID</label>
-          <input id="login-email" type="text" required value="harsiddhi@cyberrisk.ai"
-            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-400" />
-        </div>
-        <div>
-          <label class="block text-sm text-slate-300 mb-1">Password</label>
-          <input id="login-pass" type="password" required value="••••••••"
-            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-400" />
-        </div>
-        <button type="submit"
-          class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-3 rounded-xl transition">
-          Launch Security Dashboard →
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- VIEW 2: 3-OPTION THREAT HUB -->
-  <section id="view-hub" class="hidden max-w-5xl mx-auto px-6 py-12">
-    <div class="text-center mb-10">
-      <h2 class="text-3xl font-bold">Select Threat Inspection Module</h2>
-      <p class="text-slate-400 mt-2">Choose what you want to verify before opening or interacting with it</p>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-6">
-      <div onclick="openScanner('url')" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-400 rounded-2xl p-7 transition group">
-        <div class="text-4xl mb-4">🔗</div>
-        <h3 class="text-xl font-bold group-hover:text-cyan-400">Malicious Link Scanner</h3>
-        <p class="text-slate-400 text-sm mt-2">Analyze suspicious URLs for phishing tokens, IP hosts, and Shannon entropy anomalies.</p>
-        <span class="inline-block mt-5 text-cyan-400 text-sm font-semibold">Inspect Link →</span>
-      </div>
-
-      <div onclick="openScanner('email')" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-400 rounded-2xl p-7 transition group">
-        <div class="text-4xl mb-4">📧</div>
-        <h3 class="text-xl font-bold group-hover:text-cyan-400">Phishing Email Detector</h3>
-        <p class="text-slate-400 text-sm mt-2">Scan email content with NLP/BERT pattern detection for credential harvesting and social engineering.</p>
-        <span class="inline-block mt-5 text-cyan-400 text-sm font-semibold">Analyze Email →</span>
-      </div>
-
-      <div onclick="openScanner('image')" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-400 rounded-2xl p-7 transition group">
-        <div class="text-4xl mb-4">🖼️</div>
-        <h3 class="text-xl font-bold group-hover:text-cyan-400">Deepfake Image Analyzer</h3>
-        <p class="text-slate-400 text-sm mt-2">Run OpenCV Laplacian sharpness and 2D-FFT spectral analysis to detect synthetic media.</p>
-        <span class="inline-block mt-5 text-cyan-400 text-sm font-semibold">Verify Image →</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIEW 3: ACTIVE SCANNER & FINAL RISK REPORT -->
-  <section id="view-scanner" class="hidden max-w-3xl mx-auto px-6 py-10">
-    <button onclick="backToHub()" class="text-slate-400 hover:text-white text-sm mb-6 flex items-center gap-1">
-      ← Back to All Modules
-    </button>
-
-    <!-- Link Scanner Input -->
-    <div id="panel-url" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-7">
-      <h3 class="text-2xl font-bold mb-2">🔗 Malicious Link Scanner</h3>
-      <p class="text-slate-400 text-sm mb-4">Paste any URL below to compute its threat risk score before clicking.</p>
-      <input id="input-url" type="text" placeholder="e.g., http://secure-login-verify-account.com"
-        class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white mb-4 focus:outline-none focus:border-cyan-400" />
-      <button onclick="runUrlScan()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl">
-        Generate Link Risk Report
-      </button>
-    </div>
-
-    <!-- Email Scanner Input -->
-    <div id="panel-email" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-7">
-      <h3 class="text-2xl font-bold mb-2">📧 Phishing Email Analyzer</h3>
-      <p class="text-slate-400 text-sm mb-4">Paste the suspicious email body below to evaluate social-engineering risk.</p>
-      <textarea id="input-email" rows="5" placeholder="e.g., Urgent security alert: unauthorized login attempt. Click here immediately to verify your account within 24 hours."
-        class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white mb-4 focus:outline-none focus:border-cyan-400"></textarea>
-      <button onclick="runEmailScan()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl">
-        Generate Email Risk Report
-      </button>
-    </div>
-
-    <!-- Image Scanner Input -->
-    <div id="panel-image" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-7">
-      <h3 class="text-2xl font-bold mb-2">🖼️ Deepfake Image Analyzer</h3>
-      <p class="text-slate-400 text-sm mb-4">Upload an image (JPG/PNG) to inspect spectral frequency and sharpness consistency.</p>
-      <input id="input-image" type="file" accept="image/*"
-        class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-300 mb-4" />
-      <button onclick="runImageScan()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl">
-        Generate Image Risk Report
-      </button>
-    </div>
-
-    <!-- FINAL THREAT REPORT CARD -->
-    <div id="report-card" class="hidden mt-8 bg-slate-900 border-2 rounded-2xl p-7 shadow-xl">
-      <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-4">
-        <div>
-          <span class="text-xs uppercase tracking-wider text-slate-400">CyberRisk Final Security Report</span>
-          <h4 id="report-verdict" class="text-2xl font-extrabold mt-1"></h4>
-        </div>
-        <div class="text-right">
-          <span class="text-xs text-slate-400 block">RISK SCORE</span>
-          <span id="report-score" class="text-3xl font-black"></span>
+    <!-- PAGE 1: LANDING & ANALYST LOGIN -->
+    <section id="page-login" class="hero-grid">
+      <div>
+        <span class="pill">AI-POWERED MULTI-MODAL CYBER DEFENSE</span>
+        <h1 class="hero-title">Verify <span>Links, Emails &amp; Deepfakes</span> Before You Open Them.</h1>
+        <p class="hero-sub">
+          An intelligent threat-scoring platform powered by BERT NLP phishing detection, Shannon entropy URL forensics, and OpenCV spectral deepfake analysis.
+        </p>
+        <div class="feature-badges">
+          <span class="f-badge">🔗 Real-Time URL Entropy Scoring</span>
+          <span class="f-badge">📧 BERT Phishing Detection</span>
+          <span class="f-badge">🖼️ OpenCV Deepfake Forensics</span>
         </div>
       </div>
 
-      <p id="report-advice" class="text-base font-medium mb-4"></p>
-      <div id="report-details" class="bg-slate-950 rounded-xl p-4 text-sm text-slate-300 font-mono whitespace-pre-wrap"></div>
-    </div>
-  </section>
+      <div class="card">
+        <h2>Analyst Sign In</h2>
+        <p class="sub">Sign in to access the threat inspection hub</p>
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Analyst Email</label>
+            <input id="login-email" type="text" required value="harsiddhi@cyberrisk.ai" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input id="login-pass" type="password" required value="********" />
+          </div>
+          <button type="submit" class="btn-primary">Launch Security Workspace →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGE 2: 3-OPTION THREAT HUB -->
+    <section id="page-hub" class="hidden">
+      <div class="hub-header">
+        <h2>Choose Inspection Module</h2>
+        <p>Select the asset type you want to scan for security risk before opening</p>
+      </div>
+
+      <div class="module-grid">
+        <div class="module-card" onclick="openModule('url')">
+          <div>
+            <div class="module-icon">🔗</div>
+            <h3>Malicious Link Scanner</h3>
+            <p>Detect credential-harvesting URLs, IP-masked hosts, suspicious tokens, and high Shannon entropy links.</p>
+          </div>
+          <span class="module-cta">Inspect Suspicious Link →</span>
+        </div>
+
+        <div class="module-card" onclick="openModule('email')">
+          <div>
+            <div class="module-icon">📧</div>
+            <h3>Phishing Email Detector</h3>
+            <p>Analyze email messages using NLP pattern &amp; urgency classification to flag social-engineering attacks.</p>
+          </div>
+          <span class="module-cta">Analyze Email Content →</span>
+        </div>
+
+        <div class="module-card" onclick="openModule('image')">
+          <div>
+            <div class="module-icon">🖼️</div>
+            <h3>Deepfake Image Analyzer</h3>
+            <p>Inspect facial/media sharpness variance and 2D-FFT spectral energy to detect AI-manipulated images.</p>
+          </div>
+          <span class="module-cta">Verify Image Authenticity →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SELECTED SCANNER & FINAL RISK REPORT -->
+    <section id="page-scanner" class="scanner-wrap hidden">
+      <button class="back-btn" onclick="goHub()">← Back to All Modules</button>
+
+      <!-- URL Panel -->
+      <div id="mod-url" class="card hidden">
+        <h2>🔗 Malicious Link Scanner</h2>
+        <p class="sub">Paste any URL to evaluate its risk score before clicking</p>
+        <div class="sample-row">
+          <button type="button" class="sample-chip" onclick="fillUrl('http://secure-login-verify-account.com')">Test Phishing URL</button>
+          <button type="button" class="sample-chip" onclick="fillUrl('https://careers.cern')">Test Safe URL</button>
+        </div>
+        <div class="form-group">
+          <input id="input-url" type="text" placeholder="https://example.com..." />
+        </div>
+        <button class="btn-primary" onclick="scanUrl()">Generate Link Risk Report</button>
+      </div>
+
+      <!-- Email Panel -->
+      <div id="mod-email" class="card hidden">
+        <h2>📧 Phishing Email Detector</h2>
+        <p class="sub">Paste the email body below to detect social-engineering and phishing indicators</p>
+        <div class="sample-row">
+          <button type="button" class="sample-chip" onclick="fillEmail('Urgent security alert: unauthorized login attempt detected. Click here immediately to verify your account within 24 hours.')">Test Phishing Email</button>
+          <button type="button" class="sample-chip" onclick="fillEmail('Hi Harsiddhi, attached are the lecture notes from today’s Machine Learning class. See you tomorrow!')">Test Safe Email</button>
+        </div>
+        <div class="form-group">
+          <textarea id="input-email" rows="5" placeholder="Paste suspicious email text here..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="scanEmail()">Generate Email Risk Report</button>
+      </div>
+
+      <!-- Image Panel -->
+      <div id="mod-image" class="card hidden">
+        <h2>🖼️ Deepfake Image Analyzer</h2>
+        <p class="sub">Upload any JPG or PNG image to run OpenCV Laplacian &amp; spectral frequency forensics</p>
+        <div class="form-group">
+          <input id="input-image" type="file" accept="image/*" />
+        </div>
+        <button class="btn-primary" onclick="scanImage()">Generate Image Risk Report</button>
+      </div>
+
+      <!-- FINAL THREAT REPORT -->
+      <div id="report-box" class="report-box hidden">
+        <div class="report-top">
+          <div>
+            <span style="font-size: 0.78rem; color: var(--text-muted); letter-spacing: 1px;">FINAL SECURITY ASSESSMENT</span>
+            <div id="rep-verdict" class="verdict-tag"></div>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-size: 0.78rem; color: var(--text-muted); display: block;">RISK SCORE</span>
+            <span id="rep-score" class="score-big"></span>
+          </div>
+        </div>
+
+        <div class="meter-track">
+          <div id="rep-meter" class="meter-fill"></div>
+        </div>
+
+        <div id="rep-advice" class="advice-banner"></div>
+        <pre id="rep-json" class="json-out"></pre>
+      </div>
+    </section>
+
+  </main>
 
   <script>
     function handleLogin(e) {
       e.preventDefault();
-      const email = document.getElementById("login-email").value;
-      document.getElementById("logged-user").innerText = email;
-      document.getElementById("user-badge").classList.remove("hidden");
-      document.getElementById("user-badge").classList.add("flex");
-      document.getElementById("view-login").classList.add("hidden");
-      document.getElementById("view-hub").classList.remove("hidden");
+      document.getElementById("user-display").innerText = document.getElementById("login-email").value;
+      document.getElementById("nav-user").classList.remove("hidden");
+      document.getElementById("page-login").classList.add("hidden");
+      document.getElementById("page-hub").classList.remove("hidden");
     }
 
     function logout() {
-      document.getElementById("view-hub").classList.add("hidden");
-      document.getElementById("view-scanner").classList.add("hidden");
-      document.getElementById("user-badge").classList.add("hidden");
-      document.getElementById("view-login").classList.remove("hidden");
+      document.getElementById("nav-user").classList.add("hidden");
+      document.getElementById("page-hub").classList.add("hidden");
+      document.getElementById("page-scanner").classList.add("hidden");
+      document.getElementById("page-login").classList.remove("hidden");
     }
 
-    function openScanner(type) {
-      document.getElementById("view-hub").classList.add("hidden");
-      document.getElementById("view-scanner").classList.remove("hidden");
-      document.getElementById("report-card").classList.add("hidden");
-      ["url", "email", "image"].forEach(p => document.getElementById(`panel-${p}`).classList.add("hidden"));
-      document.getElementById(`panel-${type}`).classList.remove("hidden");
+    function openModule(mod) {
+      document.getElementById("page-hub").classList.add("hidden");
+      document.getElementById("page-scanner").classList.remove("hidden");
+      document.getElementById("report-box").classList.add("hidden");
+      ["url", "email", "image"].forEach(m => document.getElementById(`mod-${m}`).classList.add("hidden"));
+      document.getElementById(`mod-${mod}`).classList.remove("hidden");
     }
 
-    function backToHub() {
-      document.getElementById("view-scanner").classList.add("hidden");
-      document.getElementById("view-hub").classList.remove("hidden");
+    function goHub() {
+      document.getElementById("page-scanner").classList.add("hidden");
+      document.getElementById("page-hub").classList.remove("hidden");
     }
 
-    function showReport(scoreFloat, verdict, itemLabel, rawObj) {
+    function fillUrl(val) { document.getElementById("input-url").value = val; }
+    function fillEmail(val) { document.getElementById("input-email").value = val; }
+
+    function renderReport(scoreFloat, verdict, label, raw) {
       const pct = Math.round(scoreFloat * 100);
       const isDanger = pct >= 50;
-      const card = document.getElementById("report-card");
-      card.classList.remove("hidden", "border-red-500", "border-emerald-500");
-      card.classList.add(isDanger ? "border-red-500" : "border-emerald-500");
+      const box = document.getElementById("report-box");
+      box.className = `report-box ${isDanger ? "danger" : "safe"}`;
 
-      const verdictEl = document.getElementById("report-verdict");
-      verdictEl.innerText = isDanger ? `⚠️ HIGH RISK (${verdict})` : `✅ SAFE TO OPEN (${verdict})`;
-      verdictEl.className = `text-2xl font-extrabold mt-1 ${isDanger ? "text-red-400" : "text-emerald-400"}`;
+      const vEl = document.getElementById("rep-verdict");
+      vEl.innerText = isDanger ? `⚠️ HIGH THREAT (${verdict})` : `✅ VERIFIED SAFE (${verdict})`;
+      vEl.className = `verdict-tag ${isDanger ? "text-danger" : "text-safe"}`;
 
-      const scoreEl = document.getElementById("report-score");
-      scoreEl.innerText = `${pct}%`;
-      scoreEl.className = `text-3xl font-black ${isDanger ? "text-red-400" : "text-emerald-400"}`;
+      const sEl = document.getElementById("rep-score");
+      sEl.innerText = `${pct}%`;
+      sEl.className = `score-big ${isDanger ? "text-danger" : "text-safe"}`;
 
-      document.getElementById("report-advice").innerText = isDanger
-        ? `Recommendation: DO NOT open or trust this ${itemLabel}. Multiple threat indicators were flagged.`
-        : `Recommendation: Low risk detected. This ${itemLabel} appears safe to open.`;
+      const meter = document.getElementById("rep-meter");
+      meter.style.width = `${Math.max(pct, 6)}%`;
+      meter.style.background = isDanger ? "var(--danger)" : "var(--safe)";
 
-      document.getElementById("report-details").innerText = JSON.stringify(rawObj, null, 2);
+      const adv = document.getElementById("rep-advice");
+      adv.className = `advice-banner ${isDanger ? "advice-danger" : "advice-safe"}`;
+      adv.innerText = isDanger
+        ? `DO NOT OPEN THIS ${label.toUpperCase()}: High risk score (${pct}%) indicates potential phishing, malicious redirection, or synthetic manipulation.`
+        : `SAFE TO PROCEED: Low risk score (${pct}%). No high-severity threat patterns detected in this ${label}.`;
+
+      document.getElementById("rep-json").innerText = JSON.stringify(raw, null, 2);
     }
 
-    async function runUrlScan() {
+    async function scanUrl() {
       const url = document.getElementById("input-url").value.trim();
       if (!url) return;
       const res = await fetch("/api/scan/url", {
@@ -206,10 +541,10 @@
         body: JSON.stringify({ url })
       });
       const data = await res.json();
-      showReport(data.risk_score, data.verdict, "link", data);
+      renderReport(data.risk_score, data.verdict, "link", data);
     }
 
-    async function runEmailScan() {
+    async function scanEmail() {
       const text = document.getElementById("input-email").value.trim();
       if (!text) return;
       const res = await fetch("/api/scan/email", {
@@ -218,17 +553,17 @@
         body: JSON.stringify({ text })
       });
       const data = await res.json();
-      showReport(data.phishing_probability, data.verdict, "email", data);
+      renderReport(data.phishing_probability, data.verdict, "email", data);
     }
 
-    async function runImageScan() {
-      const fileInput = document.getElementById("input-image");
-      if (!fileInput.files.length) return;
-      const formData = new FormData();
-      formData.append("file", fileInput.files[0]);
-      const res = await fetch("/api/scan/image", { method: "POST", body: formData });
+    async function scanImage() {
+      const inp = document.getElementById("input-image");
+      if (!inp.files.length) return;
+      const fd = new FormData();
+      fd.append("file", inp.files[0]);
+      const res = await fetch("/api/scan/image", { method: "POST", body: fd });
       const data = await res.json();
-      showReport(data.synthetic_risk_score || 0, data.verdict || "ANALYZED", "image", data);
+      renderReport(data.synthetic_risk_score || 0, data.verdict || "ANALYZED", "image", data);
     }
   </script>
 </body>
