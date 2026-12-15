@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberRisk Guardian — AI Multi-Modal Threat Detection</title>
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+  <!-- Top Navbar -->
+  <nav class="border-b border-slate-800 bg-slate-900/80 backdrop-blur px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <span class="text-2xl">🛡️</span>
+      <span class="text-xl font-bold tracking-wide text-cyan-400">CyberRisk Guardian</span>
+    </div>
+    <div id="user-badge" class="hidden items-center gap-3 text-sm">
+      <span id="logged-user" class="text-slate-300"></span>
+      <button onclick="logout()" class="bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-slate-300">Logout</button>
+    </div>
+  </nav>
+
+  <!-- VIEW 1: LANDING & LOGIN PAGE -->
+  <section id="view-login" class="max-w-5xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <span class="bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 text-xs font-semibold px-3 py-1 rounded-full">
+        AI-POWERED CYBER DEFENSE
+      </span>
+      <h1 class="text-4xl font-extrabold mt-4 leading-tight">
+        Inspect Links, Emails &amp; Deepfakes Before You Trust Them.
+      </h1>
+      <p class="text-slate-400 mt-4 text-lg">
+        Unified threat intelligence combining BERT phishing classification, lexical URL entropy scoring, and OpenCV spectral deepfake analysis.
+      </p>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+      <h2 class="text-2xl font-bold mb-1">Analyst Sign In</h2>
+      <p class="text-slate-400 text-sm mb-6">Access the multi-modal threat detection workspace</p>
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm text-slate-300 mb-1">Email or Analyst ID</label>
+          <input id="login-email" type="text" required value="harsiddhi@cyberrisk.ai"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label class="block text-sm text-slate-300 mb-1">Password</label>
+          <input id="login-pass" type="password" required value="••••••••"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+        <button type="submit"
+          class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-3 rounded-xl transition">
+          Launch Security Dashboard →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- VIEW 2: 3-OPTION THREAT HUB -->
+  <section id="view-hub" class="hidden max-w-5xl mx-auto px-6 py-12">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold">Select Threat Inspection Module</h2>
+      <p class="text-slate-400 mt-2">Choose what you want to verify before opening or interacting with it</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div onclick="openScanner('url')" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-400 rounded-2xl p-7 transition group">
+        <div class="text-4xl mb-4">🔗</div>
+        <h3 class="text-xl font-bold group-hover:text-cyan-400">Malicious Link Scanner</h3>
+        <p class="text-slate-400 text-sm mt-2">Analyze suspicious URLs for phishing tokens, IP hosts, and Shannon entropy anomalies.</p>
+        <span class="inline-block mt-5 text-cyan-400 text-sm font-semibold">Inspect Link →</span>
+      </div>
+
+      <div onclick="openScanner('email')" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-400 rounded-2xl p-7 transition group">
+        <div class="text-4xl mb-4">📧</div>
+        <h3 class="text-xl font-bold group-hover:text-cyan-400">Phishing Email Detector</h3>
+        <p class="text-slate-400 text-sm mt-2">Scan email content with NLP/BERT pattern detection for credential harvesting and social engineering.</p>
+        <span class="inline-block mt-5 text-cyan-400 text-sm font-semibold">Analyze Email →</span>
+      </div>
+
+      <div onclick="openScanner('image')" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-400 rounded-2xl p-7 transition group">
+        <div class="text-4xl mb-4">🖼️</div>
+        <h3 class="text-xl font-bold group-hover:text-cyan-400">Deepfake Image Analyzer</h3>
+        <p class="text-slate-400 text-sm mt-2">Run OpenCV Laplacian sharpness and 2D-FFT spectral analysis to detect synthetic media.</p>
+        <span class="inline-block mt-5 text-cyan-400 text-sm font-semibold">Verify Image →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: ACTIVE SCANNER & FINAL RISK REPORT -->
+  <section id="view-scanner" class="hidden max-w-3xl mx-auto px-6 py-10">
+    <button onclick="backToHub()" class="text-slate-400 hover:text-white text-sm mb-6 flex items-center gap-1">
+      ← Back to All Modules
+    </button>
+
+    <!-- Link Scanner Input -->
+    <div id="panel-url" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-7">
+      <h3 class="text-2xl font-bold mb-2">🔗 Malicious Link Scanner</h3>
+      <p class="text-slate-400 text-sm mb-4">Paste any URL below to compute its threat risk score before clicking.</p>
+      <input id="input-url" type="text" placeholder="e.g., http://secure-login-verify-account.com"
+        class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white mb-4 focus:outline-none focus:border-cyan-400" />
+      <button onclick="runUrlScan()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl">
+        Generate Link Risk Report
+      </button>
+    </div>
+
+    <!-- Email Scanner Input -->
+    <div id="panel-email" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-7">
+      <h3 class="text-2xl font-bold mb-2">📧 Phishing Email Analyzer</h3>
+      <p class="text-slate-400 text-sm mb-4">Paste the suspicious email body below to evaluate social-engineering risk.</p>
+      <textarea id="input-email" rows="5" placeholder="e.g., Urgent security alert: unauthorized login attempt. Click here immediately to verify your account within 24 hours."
+        class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white mb-4 focus:outline-none focus:border-cyan-400"></textarea>
+      <button onclick="runEmailScan()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl">
+        Generate Email Risk Report
+      </button>
+    </div>
+
+    <!-- Image Scanner Input -->
+    <div id="panel-image" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-7">
+      <h3 class="text-2xl font-bold mb-2">🖼️ Deepfake Image Analyzer</h3>
+      <p class="text-slate-400 text-sm mb-4">Upload an image (JPG/PNG) to inspect spectral frequency and sharpness consistency.</p>
+      <input id="input-image" type="file" accept="image/*"
+        class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-300 mb-4" />
+      <button onclick="runImageScan()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl">
+        Generate Image Risk Report
+      </button>
+    </div>
+
+    <!-- FINAL THREAT REPORT CARD -->
+    <div id="report-card" class="hidden mt-8 bg-slate-900 border-2 rounded-2xl p-7 shadow-xl">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-slate-400">CyberRisk Final Security Report</span>
+          <h4 id="report-verdict" class="text-2xl font-extrabold mt-1"></h4>
+        </div>
+        <div class="text-right">
+          <span class="text-xs text-slate-400 block">RISK SCORE</span>
+          <span id="report-score" class="text-3xl font-black"></span>
+        </div>
+      </div>
+
+      <p id="report-advice" class="text-base font-medium mb-4"></p>
+      <div id="report-details" class="bg-slate-950 rounded-xl p-4 text-sm text-slate-300 font-mono whitespace-pre-wrap"></div>
+    </div>
+  </section>
+
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value;
+      document.getElementById("logged-user").innerText = email;
+      document.getElementById("user-badge").classList.remove("hidden");
+      document.getElementById("user-badge").classList.add("flex");
+      document.getElementById("view-login").classList.add("hidden");
+      document.getElementById("view-hub").classList.remove("hidden");
+    }
+
+    function logout() {
+      document.getElementById("view-hub").classList.add("hidden");
+      document.getElementById("view-scanner").classList.add("hidden");
+      document.getElementById("user-badge").classList.add("hidden");
+      document.getElementById("view-login").classList.remove("hidden");
+    }
+
+    function openScanner(type) {
+      document.getElementById("view-hub").classList.add("hidden");
+      document.getElementById("view-scanner").classList.remove("hidden");
+      document.getElementById("report-card").classList.add("hidden");
+      ["url", "email", "image"].forEach(p => document.getElementById(`panel-${p}`).classList.add("hidden"));
+      document.getElementById(`panel-${type}`).classList.remove("hidden");
+    }
+
+    function backToHub() {
+      document.getElementById("view-scanner").classList.add("hidden");
+      document.getElementById("view-hub").classList.remove("hidden");
+    }
+
+    function showReport(scoreFloat, verdict, itemLabel, rawObj) {
+      const pct = Math.round(scoreFloat * 100);
+      const isDanger = pct >= 50;
+      const card = document.getElementById("report-card");
+      card.classList.remove("hidden", "border-red-500", "border-emerald-500");
+      card.classList.add(isDanger ? "border-red-500" : "border-emerald-500");
+
+      const verdictEl = document.getElementById("report-verdict");
+      verdictEl.innerText = isDanger ? `⚠️ HIGH RISK (${verdict})` : `✅ SAFE TO OPEN (${verdict})`;
+      verdictEl.className = `text-2xl font-extrabold mt-1 ${isDanger ? "text-red-400" : "text-emerald-400"}`;
+
+      const scoreEl = document.getElementById("report-score");
+      scoreEl.innerText = `${pct}%`;
+      scoreEl.className = `text-3xl font-black ${isDanger ? "text-red-400" : "text-emerald-400"}`;
+
+      document.getElementById("report-advice").innerText = isDanger
+        ? `Recommendation: DO NOT open or trust this ${itemLabel}. Multiple threat indicators were flagged.`
+        : `Recommendation: Low risk detected. This ${itemLabel} appears safe to open.`;
+
+      document.getElementById("report-details").innerText = JSON.stringify(rawObj, null, 2);
+    }
+
+    async function runUrlScan() {
+      const url = document.getElementById("input-url").value.trim();
+      if (!url) return;
+      const res = await fetch("/api/scan/url", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url })
+      });
+      const data = await res.json();
+      showReport(data.risk_score, data.verdict, "link", data);
+    }
+
+    async function runEmailScan() {
+      const text = document.getElementById("input-email").value.trim();
+      if (!text) return;
+      const res = await fetch("/api/scan/email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+      const data = await res.json();
+      showReport(data.phishing_probability, data.verdict, "email", data);
+    }
+
+    async function runImageScan() {
+      const fileInput = document.getElementById("input-image");
+      if (!fileInput.files.length) return;
+      const formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+      const res = await fetch("/api/scan/image", { method: "POST", body: formData });
+      const data = await res.json();
+      showReport(data.synthetic_risk_score || 0, data.verdict || "ANALYZED", "image", data);
+    }
+  </script>
+</body>
+</html>
